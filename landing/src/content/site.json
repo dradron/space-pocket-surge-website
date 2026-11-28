@@ -1,0 +1,675 @@
+{
+ "_doc": "All copy and data for the Space Pocket: Surge website. Text is final unless marked [TODO]. Numbers come from the Play Store listing (docs/store/listing_en.md). Image paths are under public/.",
+ "app": {
+  "name": "Space Pocket: Surge",
+  "shortName": "Surge",
+  "slogan": "One finger. Endless space. Pure action.",
+  "description": "Pilot 9 ships, unleash super attacks and blast giant bosses with one finger! A fast, colourful space shooter for Android.",
+  "developer": "Dradron Studios",
+  "contactEmail": "support@dradron.com",
+  "packageId": "com.dradronstudios.spacepocketsurge",
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.dradronstudios.spacepocketsurge",
+  "siteUrl": "[TODO: the website's domain, from NEXT_PUBLIC_APP_URL]",
+  "languages": [
+   "English",
+   "Deutsch",
+   "Español",
+   "Français",
+   "Bahasa Indonesia",
+   "Português (Brasil)"
+  ],
+  "keywords": [
+   "space shooter",
+   "shoot em up",
+   "shmup",
+   "arcade",
+   "bullet hell",
+   "boss battles",
+   "one finger game",
+   "android game",
+   "mobile game",
+   "Space Pocket Surge"
+  ]
+ },
+ "theme": {
+  "bg": "#0D0A2C",
+  "surface": "#17123F",
+  "surfaceRaised": "#241A66",
+  "violet": "#3B2A9A",
+  "text": "#E9E4FF",
+  "textMuted": "#D9D2FF",
+  "textSubtle": "#B9AEF0",
+  "gold": "#FFC23D",
+  "goldLight": "#FFE7A3",
+  "orange": "#FF8A5C",
+  "pink": "#FF7FB6",
+  "mint": "#3FE0B8",
+  "cyan": "#7CF7FF",
+  "logoGradient": [
+   "#FFE27A",
+   "#FFB13D",
+   "#FF6F7D"
+  ],
+  "fonts": {
+   "display": "Fredoka 500/600/700",
+   "body": "Nunito 400/600/700/800"
+  }
+ },
+ "hero": {
+  "eyebrow": "MOBILE SPACE SHOOTER · ANDROID",
+  "titleTop": "SPACE POCKET",
+  "titleMain": "SURGE",
+  "tagline": "One finger. Endless space. Pure action.",
+  "body": "Drag to fly, your ship fires on its own, and every run builds into a screen-filling storm of lasers, missiles and lightning. Pilot 9 ships, unleash super attacks and blast giant bosses.",
+  "primaryCta": "Get it on Google Play",
+  "secondaryCta": "Meet the 9 ships",
+  "stats": [
+   {
+    "value": "9",
+    "label": "SHIPS",
+    "color": "#FFD45C"
+   },
+   {
+    "value": "6",
+    "label": "GIANT BOSSES",
+    "color": "#FF8A5C"
+   },
+   {
+    "value": "48",
+    "label": "MISSIONS",
+    "color": "#FF7FB6"
+   },
+   {
+    "value": "23",
+    "label": "UPGRADE CARDS",
+    "color": "#3FE0B8"
+   }
+  ],
+  "ships": [
+   {
+    "id": "suncorona",
+    "pos": "right 2%, top 0, width 34%"
+   },
+   {
+    "id": "starling",
+    "pos": "left 22%, top 24%, width 56% (front, biggest)"
+   },
+   {
+    "id": "cometdart",
+    "pos": "left 0, bottom 2%, width 30%"
+   },
+   {
+    "id": "sweetfeather",
+    "pos": "left 4%, top 2%, width 22%, 90% opacity"
+   },
+   {
+    "id": "starfall",
+    "pos": "right 0, bottom 6%, width 24%, 90% opacity"
+   }
+  ]
+ },
+ "marquee": [
+  "9 SHIPS",
+  "9 SUPER ATTACKS",
+  "6 GIANT BOSSES",
+  "48 MISSIONS",
+  "ENDLESS MODE",
+  "WEEKLY LEAGUE",
+  "BUILD YOUR OWN SHIP"
+ ],
+ "ships": {
+  "eyebrow": "CHOOSE YOUR PILOT CRAFT",
+  "title": "9 ships. 9 super attacks.",
+  "body": "Every ship transforms when its special charges up. Pick a ship to see what it does.",
+  "items": [
+   {
+    "id": "starling",
+    "name": "Classic Starling",
+    "color": "#FF5A63",
+    "special": "Star Barrage",
+    "description": "Pod hatches swing open and a swarm of homing missiles hunts every enemy, then twin lances land the finisher.",
+    "image": "/images/ships/ship_starling.webp",
+    "width": 543,
+    "height": 431,
+    "boosters": [
+     {
+      "leftPct": 40.8,
+      "topPct": 84.3,
+      "widthPct": 9.0
+     },
+     {
+      "leftPct": 44.5,
+      "topPct": 89.2,
+      "widthPct": 6.9
+     },
+     {
+      "leftPct": 32.5,
+      "topPct": 82.5,
+      "widthPct": 6.9
+     },
+     {
+      "leftPct": 69.1,
+      "topPct": 80.9,
+      "widthPct": 6.9
+     },
+     {
+      "leftPct": 21.8,
+      "topPct": 54.5,
+      "widthPct": 6.9
+     }
+    ]
+   },
+   {
+    "id": "cometdart",
+    "name": "Comet Dart",
+    "color": "#6E95FF",
+    "special": "Comet Lance",
+    "description": "The wings snap into an X and five blazing beams carve straight through the sky.",
+    "image": "/images/ships/ship_cometdart.webp",
+    "width": 483,
+    "height": 597,
+    "boosters": [
+     {
+      "leftPct": 33.1,
+      "topPct": 86.7,
+      "widthPct": 18.9
+     }
+    ]
+   },
+   {
+    "id": "sweetfeather",
+    "name": "Sweet Feather",
+    "color": "#FF8BBE",
+    "special": "Feather Blades",
+    "description": "The wing feathers break away as blade drones, slice through everything in their path, then fly home.",
+    "image": "/images/ships/ship_sweetfeather.webp",
+    "width": 612,
+    "height": 480,
+    "boosters": [
+     {
+      "leftPct": 47.9,
+      "topPct": 87.9,
+      "widthPct": 8.3
+     },
+     {
+      "leftPct": 38.8,
+      "topPct": 82.8,
+      "widthPct": 8.3
+     }
+    ]
+   },
+   {
+    "id": "thunderpuff",
+    "name": "Thunder Puff",
+    "color": "#FFA24D",
+    "special": "Thunder Chain",
+    "description": "Lightning leaps from enemy to enemy until the whole wave is fried.",
+    "image": "/images/ships/ship_thunderpuff.webp",
+    "width": 586,
+    "height": 492,
+    "boosters": [
+     {
+      "leftPct": 43.3,
+      "topPct": 80.6,
+      "widthPct": 9.0
+     }
+    ]
+   },
+   {
+    "id": "mintglider",
+    "name": "Mint Glider",
+    "color": "#3FE0B8",
+    "special": "Gyro Blades",
+    "description": "Curved laser blades spin out from the wings and sweep across the screen.",
+    "image": "/images/ships/ship_mintglider.webp",
+    "width": 715,
+    "height": 471,
+    "boosters": [
+     {
+      "leftPct": 47.9,
+      "topPct": 83.5,
+      "widthPct": 6.4
+     },
+     {
+      "leftPct": 87.9,
+      "topPct": 92.4,
+      "widthPct": 5.4
+     },
+     {
+      "leftPct": 12.3,
+      "topPct": 41.3,
+      "widthPct": 5.4
+     }
+    ]
+   },
+   {
+    "id": "nightowl",
+    "name": "Night Owl",
+    "color": "#A88CFF",
+    "special": "Night Hunt",
+    "description": "Locks onto the strongest targets first, then sends a homing dart after every one.",
+    "image": "/images/ships/ship_nightowl.webp",
+    "width": 584,
+    "height": 483,
+    "boosters": [
+     {
+      "leftPct": 66.7,
+      "topPct": 80.4,
+      "widthPct": 9.0
+     },
+     {
+      "leftPct": 26.5,
+      "topPct": 58.8,
+      "widthPct": 9.0
+     }
+    ]
+   },
+   {
+    "id": "suncorona",
+    "name": "Sun Corona",
+    "color": "#FFC23D",
+    "special": "Supernova",
+    "description": "The sun ring lifts off and spins as a shockwave wipes the whole screen.",
+    "image": "/images/ships/ship_suncorona.webp",
+    "width": 605,
+    "height": 602,
+    "boosters": [
+     {
+      "leftPct": 41.3,
+      "topPct": 83.8,
+      "widthPct": 11.2
+     }
+    ]
+   },
+   {
+    "id": "crescentmoon",
+    "name": "Crescent Moon",
+    "color": "#C9B2FF",
+    "special": "Moon Slash",
+    "description": "Crescent blades fly out like boomerangs, cut across every lane and come back.",
+    "image": "/images/ships/ship_crescentmoon.webp",
+    "width": 510,
+    "height": 516,
+    "boosters": [
+     {
+      "leftPct": 39.5,
+      "topPct": 90.7,
+      "widthPct": 13.3
+     }
+    ]
+   },
+   {
+    "id": "starfall",
+    "name": "Starfall",
+    "color": "#4FE3C1",
+    "special": "Star Rain",
+    "description": "A storm of meteors pours down on everything while the ship flips through the chaos.",
+    "image": "/images/ships/ship_starfall.webp",
+    "width": 542,
+    "height": 620,
+    "boosters": [
+     {
+      "leftPct": 49.4,
+      "topPct": 69.7,
+      "widthPct": 11.5
+     }
+    ]
+   }
+  ],
+  "boosterNote": "Booster flames: one per engine nozzle, measured from the 3D models. leftPct/topPct = the nozzle centre as % of the image width/height, widthPct = flame width as % of the image width. Every flame points 14.7 degrees clockwise from straight down (all images share the same 3/4 camera)."
+ },
+ "screens": {
+  "eyebrow": "SEE IT IN ACTION",
+  "title": "Watch the sky explode.",
+  "body": "Charge it up, tap SPECIAL or double-tap the screen, and fill the screen with light.",
+  "items": [
+   {
+    "image": "/images/screens/shot_1.webp",
+    "alt": "Blast giant bosses: six epic boss battles",
+    "width": 720,
+    "height": 1280
+   },
+   {
+    "image": "/images/screens/shot_2.webp",
+    "alt": "9 ships, 9 super attacks",
+    "width": 720,
+    "height": 1280
+   },
+   {
+    "image": "/images/screens/shot_3.webp",
+    "alt": "Unleash the Supernova: clear the whole screen at once",
+    "width": 720,
+    "height": 1280
+   },
+   {
+    "image": "/images/screens/shot_4.webp",
+    "alt": "Chain lightning: zap every enemy in reach",
+    "width": 720,
+    "height": 1280
+   },
+   {
+    "image": "/images/screens/shot_5.webp",
+    "alt": "One finger, pure action: drag to fly, your ship fires on its own",
+    "width": 720,
+    "height": 1280
+   },
+   {
+    "image": "/images/screens/shot_6.webp",
+    "alt": "48 missions to conquer on the Nova Map",
+    "width": 720,
+    "height": 1280
+   },
+   {
+    "image": "/images/screens/shot_7.webp",
+    "alt": "Climb the weekly league",
+    "width": 720,
+    "height": 1280
+   }
+  ]
+ },
+ "bosses": {
+  "eyebrow": "BOSS FIGHTS",
+  "title": "Blast giant bosses.",
+  "body": "Six huge bosses, each with its own attacks, phases and weak spots. Beat them all and the galaxy loops back tougher in the next cycle.",
+  "kicker": "Can you beat all six?",
+  "items": [
+   {
+    "name": "Gloop Colossus",
+    "image": "/images/bosses/boss_queen_gloop.webp",
+    "color": "#E05FD0",
+    "width": 256,
+    "height": 256
+   },
+   {
+    "name": "Zorb Dreadnought",
+    "image": "/images/bosses/boss_admiral_zorb.webp",
+    "color": "#A98BFF",
+    "width": 256,
+    "height": 256
+   },
+   {
+    "name": "Nyxlune",
+    "image": "/images/bosses/boss_nyxlune.webp",
+    "color": "#FF4FA0",
+    "width": 256,
+    "height": 256
+   },
+   {
+    "name": "Asteroid Scuttler",
+    "image": "/images/bosses/boss_asteroid_scuttler.webp",
+    "color": "#FF8A5C",
+    "width": 256,
+    "height": 256
+   },
+   {
+    "name": "Solar Pufferon",
+    "image": "/images/bosses/boss_pufferon.webp",
+    "color": "#FFC23D",
+    "width": 256,
+    "height": 256
+   },
+   {
+    "name": "Lumora",
+    "image": "/images/bosses/boss_lumora.webp",
+    "color": "#7C9BFF",
+    "width": 256,
+    "height": 256
+   }
+  ]
+ },
+ "features": {
+  "titleTop": "Easy to learn.",
+  "titleAccent": "Hard to master.",
+  "body": "Every run plays out differently, and there is always one more thing to unlock.",
+  "tiles": [
+   {
+    "id": "build",
+    "span": 4,
+    "bg": "#2A1E7A",
+    "border": "#6B55E8",
+    "tag": "LEVEL UP · PICK 1 OF 3",
+    "title": "A new build every run",
+    "body": "Collect orbs, level up and pick a card. Stack 23 upgrades into your own unstoppable combo.",
+    "visual": "three fanned upgrade cards from the game's level-up draft (names, rarity and badge art from data/balance.json + assets/sprites/upgrades/badge)",
+    "cards": [
+     {
+      "id": "twin_shot",
+      "name": "Twin Cannons",
+      "rarity": "rare",
+      "image": "/images/upgrades/upgrade_double_shot.webp",
+      "rotate": -10
+     },
+     {
+      "id": "seeker_bolts",
+      "name": "Seeker Bolts",
+      "rarity": "rare",
+      "image": "/images/upgrades/upgrade_seeker_bolts.webp",
+      "rotate": 0
+     },
+     {
+      "id": "guard_drone",
+      "name": "Guard Drone",
+      "rarity": "common",
+      "image": "/images/upgrades/upgrade_guard_drone.webp",
+      "rotate": 10
+     }
+    ],
+    "build": {
+     "_note": "Sample 'YOUR BUILD' strip like the game's level-up screen (screens/hud/draft/draft_cards.gd → fill_build). Levels are an example run, within each upgrade's max in data/balance.json.",
+     "label": "YOUR BUILD",
+     "items": [
+      {
+       "id": "damage",
+       "name": "Damage",
+       "image": "/images/upgrades/upgrade_damage_icon.webp",
+       "level": 3
+      },
+      {
+       "id": "rapid_fire",
+       "name": "Rapid Fire",
+       "image": "/images/upgrades/upgrade_rapid_fire_icon.webp",
+       "level": 2
+      },
+      {
+       "id": "magnet",
+       "name": "Magnet",
+       "image": "/images/upgrades/upgrade_magnet_icon.webp",
+       "level": 2
+      },
+      {
+       "id": "max_hp",
+       "name": "Max HP",
+       "image": "/images/upgrades/upgrade_max_hp_icon.webp",
+       "level": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "missions",
+    "span": 2,
+    "bg": "#FF7FB6",
+    "border": "#FFC3DD",
+    "title": "Missions on the Nova Map",
+    "titleColor": "#3A0A2A",
+    "body": "Six sectors, 3 stars to earn on each. Or fly Endless through meteor storms and black holes.",
+    "bodyColor": "#4A1238",
+    "visual": "huge white '48' and three gold stars"
+   },
+   {
+    "id": "league",
+    "span": 3,
+    "bg": "#17123F",
+    "border": "#FFC23D",
+    "title": "Climb the Surge League",
+    "body": "Chase the Weekly Cup. Rise from Stardust to Zenith and finish on the podium to win champion ships.",
+    "visual": "rank staircase",
+    "ranks": [
+     {
+      "name": "Stardust",
+      "color": "#B8AEF0"
+     },
+     {
+      "name": "Meteor",
+      "color": "#FF8A5C"
+     },
+     {
+      "name": "Comet",
+      "color": "#8FD3FF"
+     },
+     {
+      "name": "Nebula",
+      "color": "#D07CFF"
+     },
+     {
+      "name": "Pulsar",
+      "color": "#5B8CFF"
+     },
+     {
+      "name": "Quasar",
+      "color": "#FFD45C"
+     },
+     {
+      "name": "Zenith",
+      "color": "#FFFFFF"
+     }
+    ]
+   },
+   {
+    "id": "hangar",
+    "span": 3,
+    "bg": "#0F6B5A",
+    "border": "#3FE0B8",
+    "title": "Make your ship yours",
+    "body": "Hundreds of 3D parts in the Hangar. Paint it, pick its flame and bolt style, save your builds.",
+    "bodyColor": "#D6FFF4",
+    "visual": "Night Owl image floating + 5 paint swatches #EE1F2D #2B5BEA #3FE0B8 #FFC23D #D07CFF"
+   },
+   {
+    "id": "rewards",
+    "span": 3,
+    "bg": "#3B2A9A",
+    "border": "#A98BFF",
+    "title": "Daily rewards",
+    "body": "A monthly calendar, Star Capsules full of goodies and a Star Atlas of every enemy and boss.",
+    "visual": "7-day strip: days 1-3 ticked, day 7 gold with a star"
+   },
+   {
+    "id": "devices",
+    "span": 3,
+    "bg": "#FFC23D",
+    "border": "#FFE7A3",
+    "title": "Made for every phone",
+    "titleColor": "#17123F",
+    "body": "Smooth 3D on new phones, a Low mode for older ones.",
+    "bodyColor": "#3A2A00",
+    "chips": [
+     "30 / 60 FPS",
+     "LOW MODE",
+     "TOUCH OR JOYSTICK",
+     "6 LANGUAGES",
+     "REDUCE MOTION"
+    ]
+   }
+  ]
+ },
+ "league": {
+  "_note": "[NEW COPY, not in the approved pack: please review] Live standings from the game server (GET /v1/leaderboard), refreshed every 5 minutes.",
+  "eyebrow": "SURGE LEAGUE",
+  "title": "Top pilots right now.",
+  "body": "Every run counts toward the Weekly Cup. Finish in the top 100 to reach Zenith, and the top three win a crown.",
+  "tabs": {
+   "week": "This week",
+   "all": "All time"
+  },
+  "limit": 10,
+  "resetsLabel": "Weekly Cup resets in",
+  "refreshNote": "Updated every few minutes.",
+  "empty": "No scores yet this week. Be the first on the board.",
+  "offline": "The league board is taking a break. Check back soon.",
+  "cta": "Join the league"
+ },
+ "launch": {
+  "countdown": [
+   "3",
+   "2",
+   "1",
+   "LAUNCH"
+  ],
+  "titleTop": "Charge your engines,",
+  "titleAccent": "pilot.",
+  "body": "The whole fleet is fuelled and waiting. Download Space Pocket: Surge and take your first flight today.",
+  "appLine": "For Android phones and tablets",
+  "formation": [
+   {
+    "id": "suncorona",
+    "x": 50,
+    "y": 4,
+    "w": 17
+   },
+   {
+    "id": "starling",
+    "x": 35,
+    "y": 22,
+    "w": 12
+   },
+   {
+    "id": "cometdart",
+    "x": 65,
+    "y": 22,
+    "w": 12
+   },
+   {
+    "id": "sweetfeather",
+    "x": 22,
+    "y": 40,
+    "w": 10.5
+   },
+   {
+    "id": "thunderpuff",
+    "x": 78,
+    "y": 40,
+    "w": 10.5
+   },
+   {
+    "id": "mintglider",
+    "x": 11,
+    "y": 57,
+    "w": 9.5
+   },
+   {
+    "id": "nightowl",
+    "x": 89,
+    "y": 57,
+    "w": 9.5
+   },
+   {
+    "id": "crescentmoon",
+    "x": 3,
+    "y": 73,
+    "w": 8.5
+   },
+   {
+    "id": "starfall",
+    "x": 97,
+    "y": 73,
+    "w": 8.5
+   }
+  ],
+  "formationNote": "x = ship centre in % of the formation box width, y = top in %, w = width in %. Box: max-width 1100px, height clamp(300px, 38vw, 480px). A glowing planet rim sits under it."
+ },
+ "footer": {
+  "copyright": "© {year} Dradron Studios. All rights reserved.",
+  "links": [
+   {
+    "label": "Privacy policy",
+    "href": "/privacy"
+   },
+   {
+    "label": "support@dradron.com",
+    "href": "mailto:support@dradron.com"
+   }
+  ],
+  "legal": "Google Play and the Google Play logo are trademarks of Google LLC."
+ }
+}

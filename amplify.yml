@@ -1,0 +1,36 @@
+# AWS Amplify Hosting build spec for the Space Pocket: Surge website.
+# The Next.js app lives in landing/ (monorepo layout), so it is listed under
+# `applications` with `appRoot: landing`. Commands run inside landing/.
+#
+# In the Amplify console also set the environment variable
+#   AMPLIFY_MONOREPO_APP_ROOT = landing
+# (required for monorepo apps; must match appRoot below).
+version: 1
+applications:
+  - appRoot: landing
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # Next.js 16 needs Node 20.9+.
+            - nvm install 22 && nvm use 22
+            - node -v && npm -v
+            # Uses landing/package-lock.json and landing/.npmrc (legacy-peer-deps).
+            - npm ci
+        build:
+          commands:
+            # Amplify console env vars are only visible at build time. Next.js reads
+            # .env.production at build AND in the server runtime, so copy the ones the
+            # site needs into it. GAME_API_URL / DEPLOY_ENV are server-only (never sent
+            # to the browser); DEPLOY_ENV=production turns on the league-server lock.
+            - env | grep -E '^(NEXT_PUBLIC_[A-Z_]+|GAME_API_URL|DEPLOY_ENV)=' >> .env.production || true
+            - echo "Env keys in .env.production:" && cut -d= -f1 .env.production
+            - npm run build
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .next/cache/**/*
+          - node_modules/**/*

@@ -1,0 +1,150 @@
+import { test, expect } from "@playwright/test";
+
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.dradronstudios.spacepocketsurge";
+
+for (const path of ["/", "/privacy"]) {
+  test.describe(`Page ${path}`, () => {
+    test("loads with exactly one <h1>", async ({ page }) => {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+    });
+
+    test("every image has an alt attribute", async ({ page }) => {
+      await page.goto(path);
+      const missing = await page.locator("img:not([alt])").count();
+      expect(missing).toBe(0);
+    });
+
+    test("Play Store links point at the store", async ({ page }) => {
+      await page.goto(path);
+      const links = page.locator("a[href*='play.google.com']");
+      expect(await links.count()).toBeGreaterThan(0);
+      for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+        expect(href).toBe(PLAY_URL);
+      }
+    });
+  });
+}
+
+test.describe("Landing page", () => {
+  test("ship picker changes the preview", async ({ page }) => {
+    await page.goto("/");
+    const preview = page.locator("#ship-preview h3");
+    await expect(preview).toHaveText("Classic Starling");
+    await page.getByRole("button", { name: "Night Owl" }).click();
+    await expect(preview).toHaveText("Night Owl");
+    await expect(page.getByRole("button", { name: "Night Owl" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("arrow keys move between ships", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Classic Starling" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#ship-preview h3")).toHaveText("Comet Dart");
+    await expect(page.getByRole("button", { name: "Comet Dart" })).toBeFocused();
+  });
+
+  test("picker and preview fit one screen at 1366×768 and 390×844", async ({ page }) => {
+    for (const size of [
+      { width: 1366, height: 768 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      const picker = page.getByRole("group", { name: "Choose a ship" });
+      await picker.evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+      const top = (await picker.boundingBox())!.y;
+      const box = (await page.locator("#ship-preview").boundingBox())!;
+      expect(box.y + box.height - top, `at ${size.width}px`).toBeLessThanOrEqual(size.height);
+    }
+  });
+
+  test("league board shows standings or a fallback, and tabs switch", async ({ page }) => {
+    await page.goto("/");
+    const panel = page.locator("#league-panel");
+    await expect(panel).toBeVisible();
+    const rows = panel.locator("ol > li");
+    const fallback = panel.locator("p").first();
+    expect((await rows.count()) > 0 || (await fallback.isVisible())).toBe(true);
+    await page.getByRole("tab", { name: "All time" }).click();
+    await expect(page.getByRole("tab", { name: "All time" })).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.getByRole("tab", { name: "This week" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("build tile shows the game's real upgrade cards", async ({ page }) => {
+    await page.goto("/");
+    const tile = page.locator("li", { hasText: "A new build every run" });
+    for (const name of ["Twin Cannons", "Seeker Bolts", "Guard Drone"]) {
+      await expect(tile.getByText(name)).toBeAttached();
+    }
+    await expect(tile.locator("img[src*='upgrade_seeker_bolts']")).toHaveCount(1);
+  });
+
+  test("footer links to privacy and support", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("footer a[href='/privacy']")).toBeVisible();
+    await expect(page.locator("footer a[href='mailto:support@dradron.com']")).toBeVisible();
+  });
+});
+
+test.describe("Privacy page", () => {
+  test("shows the policy with its 11 sections", async ({ page }) => {
+    await page.goto("/privacy");
+    await expect(page.locator("h1")).toHaveText("Privacy Policy");
+    await expect(page.locator("main h2")).toHaveCount(11);
+    await expect(page.getByText("Last updated:")).toBeVisible();
+  });
+});
+
+test.describe("SEO files", () => {
+  test("robots.txt and sitemap.xml", async ({ request }) => {
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Disallow: /opengraph-image");
+    expect(robots).toContain("Sitemap:");
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("/privacy</loc>");
+  });
+
+  test("landing JSON-LD has Organization, WebSite and MobileApplication", async ({ page }) => {
+    await page.goto("/");
+    const raw = await page.locator("script[type='application/ld+json']").first().textContent();
+    const types = (JSON.parse(raw!) as { "@type": string }[]).map((x) => x["@type"]);
+    expect(types).toEqual(["Organization", "WebSite", "MobileApplication"]);
+  });
+});
+
+test.describe("League refresh only while on screen", () => {
+  test("no refresh until the league is scrolled into view", async ({ page }) => {
+    await page.clock.install();
+    // Count only board refreshes: router.refresh() requests the page's RSC data
+    // without the prefetch marker that link preloading sends.
+    const refreshes: string[] = [];
+    page.on("request", (r) => {
+      const h = r.headers();
+      if (r.url().includes("_rsc") && h["rsc"] && !h["next-router-prefetch"]) refreshes.push(r.url());
+    });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // 6 minutes at the top of the page: nothing.
+    await page.clock.runFor(6 * 60_000);
+    await page.waitForTimeout(300);
+    expect(refreshes, "refreshes while the league is off screen").toHaveLength(0);
+
+    // Scroll to the league: it catches up once, straight away.
+    await page.locator("#league").scrollIntoViewIfNeeded();
+    await expect.poll(() => refreshes.length).toBe(1);
+
+    // Stay on it for 5 more minutes: one more refresh.
+    await page.clock.runFor(5 * 60_000 + 1000);
+    await expect.poll(() => refreshes.length).toBe(2);
+
+    // Scroll back to the top and wait 11 minutes: no more.
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(200);
+    await page.clock.runFor(11 * 60_000);
+    await page.waitForTimeout(300);
+    expect(refreshes).toHaveLength(2);
+  });
+});
