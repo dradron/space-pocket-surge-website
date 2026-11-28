@@ -6,10 +6,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
+        // No Disallow for the share images / icons: X's crawler (Twitterbot) obeys
+        // robots.txt and would drop the link-preview image, and Google must be able
+        // to crawl the Organization logo (/icons/icon-512.png). They are kept out of
+        // the search index with an X-Robots-Tag: noindex header (next.config.ts).
         allow: "/",
-        // Image routes (file-based metadata). They return PNGs, not pages:
-        // keep crawlers off them. Scrapers still fetch them via og:image / <link rel="icon">.
-        disallow: ["/opengraph-image", "/twitter-image", "/icon", "/apple-icon"],
       },
     ],
     sitemap: `${AppConfigEnum.appUrl}/sitemap.xml`,

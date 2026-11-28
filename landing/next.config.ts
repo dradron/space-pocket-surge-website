@@ -42,11 +42,12 @@ const nextConfig: NextConfig = {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
       },
-      // Image routes: belt-and-braces with robots.txt.
-      { source: "/opengraph-image(.*)", headers: noindex },
-      { source: "/twitter-image(.*)", headers: noindex },
-      { source: "/icon(.*)", headers: noindex },
-      { source: "/apple-icon(.*)", headers: noindex },
+      // File-based metadata images: PNGs, not pages, so keep them out of the search
+      // index. Exact files only: "/icon(.*)" would also match /icons/icon-512.png,
+      // the Organization logo Google needs. Not in robots.txt (see robots.ts).
+      ...["/opengraph-image.png", "/twitter-image.png", "/icon.png", "/apple-icon.png"].map(
+        (source) => ({ source, headers: noindex })
+      ),
     ];
   },
 };

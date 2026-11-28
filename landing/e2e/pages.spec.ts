@@ -101,8 +101,19 @@ test.describe("Privacy page", () => {
 test.describe("SEO files", () => {
   test("robots.txt and sitemap.xml", async ({ request }) => {
     const robots = await (await request.get("/robots.txt")).text();
-    expect(robots).toContain("Disallow: /opengraph-image");
+    // Nothing disallowed: X must fetch the preview image, Google the logo.
+    expect(robots).not.toContain("Disallow");
     expect(robots).toContain("Sitemap:");
+    // Share images / icons stay out of the index via a header instead...
+    for (const path of ["/opengraph-image.png", "/twitter-image.png", "/icon.png", "/apple-icon.png"]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()["x-robots-tag"], path).toBe("noindex");
+    }
+    // ...but the Organization logo stays indexable.
+    const logo = await request.get("/icons/icon-512.png");
+    expect(logo.status()).toBe(200);
+    expect(logo.headers()["x-robots-tag"]).toBeUndefined();
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("/privacy</loc>");
   });
