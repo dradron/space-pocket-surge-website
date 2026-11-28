@@ -126,6 +126,13 @@ test.describe("SEO files", () => {
   });
 });
 
+// A board refresh is router.refresh(): an RSC request for the page without the
+// markers that link preloading sends (next-router-prefetch, and in production
+// builds next-router-segment-prefetch).
+function isRefresh(url: string, h: Record<string, string>) {
+  return url.includes("_rsc") && !!h["rsc"] && !h["next-router-prefetch"] && !h["next-router-segment-prefetch"];
+}
+
 test.describe("League refresh only while on screen", () => {
   test("no refresh until the league is scrolled into view", async ({ page }) => {
     await page.clock.install();
@@ -134,7 +141,7 @@ test.describe("League refresh only while on screen", () => {
     const refreshes: string[] = [];
     page.on("request", (r) => {
       const h = r.headers();
-      if (r.url().includes("_rsc") && h["rsc"] && !h["next-router-prefetch"]) refreshes.push(r.url());
+      if (isRefresh(r.url(), h)) refreshes.push(r.url());
     });
     await page.goto("/", { waitUntil: "networkidle" });
 
@@ -157,5 +164,24 @@ test.describe("League refresh only while on screen", () => {
     await page.clock.runFor(11 * 60_000);
     await page.waitForTimeout(300);
     expect(refreshes).toHaveLength(2);
+  });
+
+  test("stops after 6 refreshes per page load (a tab left open stops costing)", async ({ page }) => {
+    await page.clock.install();
+    const refreshes: string[] = [];
+    page.on("request", (r) => {
+      const h = r.headers();
+      if (isRefresh(r.url(), h)) refreshes.push(r.url());
+    });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.locator("#league").scrollIntoViewIfNeeded();
+
+    // Two hours on the league section: 6 refreshes, then none.
+    for (let i = 0; i < 24; i++) {
+      await page.clock.runFor(5 * 60_000 + 1000);
+      await page.waitForTimeout(150);
+    }
+    await page.waitForTimeout(300);
+    expect(refreshes).toHaveLength(6);
   });
 });
