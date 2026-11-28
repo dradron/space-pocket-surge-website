@@ -94,17 +94,6 @@ export function parseBoard(raw: unknown, limit: number): LeagueBoard | null {
   };
 }
 
-/** "3d 14h", "5h 20m", "12m". */
-export function formatTimeLeft(ms: number): string {
-  const m = Math.max(0, Math.floor(ms / 60000));
-  const d = Math.floor(m / 1440);
-  const h = Math.floor((m % 1440) / 60);
-  const min = m % 60;
-  if (d > 0) return `${d}d ${h}h`;
-  if (h > 0) return `${h}h ${min}m`;
-  return `${min}m`;
-}
-
 const ROMAN = ["", "I", "II", "III"];
 
 /** "Quasar II", "Zenith". */

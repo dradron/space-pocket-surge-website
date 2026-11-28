@@ -62,13 +62,13 @@ function PodiumName({ place, entry }: { place: 1 | 2 | 3; entry?: LeagueEntry })
 }
 
 /**
- * "Climb the Surge League": this week's real top 3 on the game's podium, and the
+ * "Climb the Surge League": the all-time top 3 on the game's podium, and the
  * seven tier emblems from Stardust to Zenith.
  */
 export async function LeagueTile() {
   const tile = getFeatureTile("league");
   // Same request (and cache entry) as the League section further down.
-  const board = await fetchLeagueBoard("week", site.league.limit);
+  const board = await fetchLeagueBoard("all", site.league.limit);
   const top = (place: number) => board?.entries.find((e) => e.rank === place);
   const ship = getShip("starling");
   const ranks = tile.ranks ?? [];

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatTimeLeft, parseBoard, shipFromDesign, tierLabel } from "./leagueBoard";
+import { parseBoard, shipFromDesign, tierLabel } from "./leagueBoard";
 
 const sample = {
   country: null,
@@ -56,12 +56,6 @@ describe("shipFromDesign", () => {
 });
 
 describe("formatters", () => {
-  it("formats time left", () => {
-    expect(formatTimeLeft((3 * 24 + 14) * 3600_000 + 5 * 60_000)).toBe("3d 14h");
-    expect(formatTimeLeft(5 * 3600_000 + 20 * 60_000)).toBe("5h 20m");
-    expect(formatTimeLeft(-1)).toBe("0m");
-  });
-
   it("labels tiers", () => {
     expect(tierLabel("quasar", 2)).toBe("Quasar II");
     expect(tierLabel("zenith", 0)).toBe("Zenith");

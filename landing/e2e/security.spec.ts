@@ -10,8 +10,8 @@ for (const path of ["/", "/privacy"]) {
     page.on("request", (r) => requested.push(r.url()));
 
     await page.goto(path, { waitUntil: "networkidle" });
-    // Use the league tabs so any client-side code path runs too.
-    if (path === "/") await page.getByRole("tab", { name: "All time" }).click();
+    // Scroll to the league so its client-side refresh code runs too.
+    if (path === "/") await page.locator("#league").scrollIntoViewIfNeeded();
     await page.waitForLoadState("networkidle");
 
     expect(requested.filter((u) => CONVEX.test(u)), "requests to Convex").toEqual([]);

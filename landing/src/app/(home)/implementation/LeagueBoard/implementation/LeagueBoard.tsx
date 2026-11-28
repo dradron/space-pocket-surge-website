@@ -4,8 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { AppConfigEnum } from "@/enum";
 import { getFeatureTile, site } from "@/content/site";
 import { fetchLeagueBoard } from "@/lib/leagueApi";
-import { formatTimeLeft } from "@/lib/leagueBoard";
-import { LeagueTabs, type ShipThumb } from "./LeagueTabs";
+import { LeagueStandings, type ShipThumb } from "./LeagueStandings";
 
 const TWINKLES = [
   { left: "8%", top: "14%", size: 4, color: "#FFFFFF", delay: "0s" },
@@ -16,15 +15,14 @@ const TWINKLES = [
 ];
 
 /**
- * Live Surge League standings: the game's public weekly and all-time boards,
- * fetched on the server (refreshed every 5 minutes, see LEAGUE_REVALIDATE).
+ * Live Surge League standings: the game's public all-time board (top
+ * site.league.limit), fetched on the server (refreshed every 5 minutes, see
+ * LEAGUE_REVALIDATE).
  */
 export async function LeagueBoard() {
   const { league } = site;
-  const [week, all] = await Promise.all([
-    fetchLeagueBoard("week", league.limit),
-    fetchLeagueBoard("all", league.limit),
-  ]);
+  // Same request (and cache entry) as the League tile's podium.
+  const board = await fetchLeagueBoard("all", league.limit);
   // Rank colours from the League tile (Stardust … Zenith).
   const rankColors = Object.fromEntries(
     (getFeatureTile("league").ranks ?? []).map((r) => [r.name.toLowerCase(), r.color])
@@ -32,7 +30,6 @@ export async function LeagueBoard() {
   const ships: Record<string, ShipThumb> = Object.fromEntries(
     site.ships.items.map((s) => [s.id, { image: s.image, width: s.width, height: s.height }])
   );
-  const timeLeft = week?.resetsAt ? formatTimeLeft(week.resetsAt - week.now) : null;
 
   return (
     <section id="league" aria-labelledby="league-title" className="sps-sky2 relative overflow-x-clip">
@@ -72,19 +69,6 @@ export async function LeagueBoard() {
           </SectionTitle>
           <p className="m-0 text-lg leading-relaxed text-text-muted">{league.body}</p>
 
-          {timeLeft && (
-            <div className="flex items-center gap-3 self-start rounded-[20px] border-[1.5px] border-[rgba(255,230,140,.6)] bg-[linear-gradient(180deg,rgba(255,212,92,.18),rgba(224,138,30,.08))] px-4 py-3 shadow-[0_0_22px_rgba(255,212,92,.18)]">
-              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFD45C" strokeWidth="2.4" strokeLinecap="round">
-                <circle cx="12" cy="13" r="8" />
-                <path d="M12 9v4l2.5 2M9 2h6" />
-              </svg>
-              <span className="flex flex-col leading-tight">
-                <span className="text-[11px] font-extrabold tracking-[.14em] text-[#FFE7A3] uppercase">{league.resetsLabel}</span>
-                <span className="font-display text-[26px] font-bold text-gold">{timeLeft}</span>
-              </span>
-            </div>
-          )}
-
           <a
             href={AppConfigEnum.playStoreUrl}
             target="_blank"
@@ -99,9 +83,9 @@ export async function LeagueBoard() {
         </Reveal>
 
         <div className="min-w-0 flex-[1_1_560px]">
-          <LeagueTabs
-            boards={{ week, all }}
-            tabs={league.tabs}
+          <LeagueStandings
+            board={board}
+            title={league.boardTitle}
             rankColors={rankColors}
             ships={ships}
             emptyText={league.empty}

@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { tierLabel, type LeagueBoard, type LeagueEntry, type LeagueScope } from "@/lib/leagueBoard";
-import { cn } from "@/lib/utils";
-import { useLeagueTabsHandler } from "./useLeagueTabsHandler";
+import { tierLabel, type LeagueBoard, type LeagueEntry } from "@/lib/leagueBoard";
+import { useLeagueRefresh } from "./useLeagueRefresh";
 
 export interface ShipThumb {
   image: string;
@@ -11,9 +10,10 @@ export interface ShipThumb {
   height: number;
 }
 
-interface LeagueTabsProps {
-  boards: Record<LeagueScope, LeagueBoard | null>;
-  tabs: Record<LeagueScope, string>;
+interface LeagueStandingsProps {
+  board: LeagueBoard | null;
+  /** Board heading ("All time"). */
+  title: string;
   /** tier id → colour (from the League tile's ranks). */
   rankColors: Record<string, string>;
   /** site ship id → render, for each pilot's hull. */
@@ -144,53 +144,29 @@ function Row({ e, i, ship, tierColor }: { e: LeagueEntry; i: number; ship?: Ship
   );
 }
 
-/** This week / All time tabs over a top-10 board, styled after the game's league screen. */
-export function LeagueTabs({ boards, tabs, rankColors, ships, emptyText, offlineText, refreshNote }: LeagueTabsProps) {
-  const { scope, scopes, select, onKeyDown, setTabRef, boardRef } = useLeagueTabsHandler();
-  const board = boards[scope];
+/** The all-time top pilots, styled after the game's league screen. */
+export function LeagueStandings({ board, title, rankColors, ships, emptyText, offlineText, refreshNote }: LeagueStandingsProps) {
+  const boardRef = useLeagueRefresh();
 
   return (
     <div ref={boardRef} className="relative overflow-hidden rounded-[30px] border-2 border-white/12 bg-[rgba(23,18,63,.78)] p-3 shadow-[0_24px_60px_rgba(0,0,0,.5),inset_0_1px_0_rgba(255,255,255,.08)] backdrop-blur-md sm:p-4">
       {/* Gold-to-pink rim light along the top edge. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-[linear-gradient(90deg,transparent,#FFD45C,#FF7FB6,transparent)]" />
 
-      <div role="tablist" aria-label="League board" className="flex rounded-full border border-white/10 bg-black/30 p-1">
-        {scopes.map((s) => {
-          const on = s === scope;
-          return (
-            <button
-              key={s}
-              ref={setTabRef(s)}
-              id={`league-tab-${s}`}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              aria-controls="league-panel"
-              tabIndex={on ? 0 : -1}
-              onClick={() => select(s)}
-              onKeyDown={onKeyDown}
-              className={cn(
-                "min-h-11 flex-1 cursor-pointer rounded-full px-4 font-display text-[17px] font-semibold transition-[background,color,box-shadow] duration-200",
-                on
-                  ? "bg-[linear-gradient(180deg,#8C74FF,#6B55E8)] text-white shadow-[0_0_18px_rgba(140,116,255,.55),inset_0_1px_0_rgba(255,255,255,.35)]"
-                  : "bg-transparent text-text-subtle hover:text-white"
-              )}
-            >
-              {tabs[s]}
-            </button>
-          );
-        })}
-      </div>
+      <h3
+        id="league-board-title"
+        className="m-0 flex min-h-11 items-center justify-center rounded-full bg-[linear-gradient(180deg,#8C74FF,#6B55E8)] px-4 font-display text-[17px] font-semibold text-white shadow-[0_0_18px_rgba(140,116,255,.55),inset_0_1px_0_rgba(255,255,255,.35)]"
+      >
+        {title}
+      </h3>
 
-      <div id="league-panel" role="tabpanel" aria-labelledby={`league-tab-${scope}`} className="pt-3">
+      <div id="league-panel" role="region" aria-labelledby="league-board-title" className="pt-3">
         {!board ? (
           <p className="m-0 px-4 py-12 text-center text-text-muted">{offlineText}</p>
         ) : board.entries.length === 0 ? (
           <p className="m-0 px-4 py-12 text-center text-text-muted">{emptyText}</p>
         ) : (
-          // Keyed by tab so the rows replay their entrance when the tab changes
-          // (not on the background refresh).
-          <ol key={scope} className="m-0 flex list-none flex-col gap-2 p-0">
+          <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {board.entries.map((e, i) => (
               <Row key={`${e.rank}-${e.name}-${i}`} e={e} i={i} ship={ships[e.ship]} tierColor={rankColors[e.tier]} />
             ))}
@@ -199,7 +175,7 @@ export function LeagueTabs({ boards, tabs, rankColors, ships, emptyText, offline
         {board && board.entries.length > 0 && (
           <p className="m-0 flex items-center gap-2 px-2 pt-3 text-xs text-text-subtle">
             <span aria-hidden="true" className="sps-tw size-1.5 rounded-full bg-mint shadow-[0_0_8px_#3FE0B8]" />
-            {board.total > 0 && `${scoreFormat.format(board.total)} pilots ranked · `}
+            {board.total > 0 && `${scoreFormat.format(board.total)} ${board.total === 1 ? "pilot" : "pilots"} ranked · `}
             {refreshNote}
           </p>
         )}

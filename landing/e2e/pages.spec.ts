@@ -31,7 +31,7 @@ test.describe("Landing page", () => {
   test("ship picker changes the preview", async ({ page }) => {
     await page.goto("/");
     const preview = page.locator("#ship-preview h3");
-    await expect(preview).toHaveText("Classic Starling");
+    await expect(preview).toHaveText("Starling Ace");
     await page.getByRole("button", { name: "Night Owl" }).click();
     await expect(preview).toHaveText("Night Owl");
     await expect(page.getByRole("button", { name: "Night Owl" })).toHaveAttribute("aria-pressed", "true");
@@ -39,7 +39,7 @@ test.describe("Landing page", () => {
 
   test("arrow keys move between ships", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Classic Starling" }).focus();
+    await page.getByRole("button", { name: "Starling Ace" }).focus();
     await page.keyboard.press("ArrowRight");
     await expect(page.locator("#ship-preview h3")).toHaveText("Comet Dart");
     await expect(page.getByRole("button", { name: "Comet Dart" })).toBeFocused();
@@ -60,17 +60,19 @@ test.describe("Landing page", () => {
     }
   });
 
-  test("league board shows standings or a fallback, and tabs switch", async ({ page }) => {
+  test("league board shows the all-time top 5 (or a fallback), no weekly board", async ({ page }) => {
     await page.goto("/");
     const panel = page.locator("#league-panel");
     await expect(panel).toBeVisible();
+    await expect(page.getByRole("heading", { name: "All time" })).toBeVisible();
     const rows = panel.locator("ol > li");
     const fallback = panel.locator("p").first();
-    expect((await rows.count()) > 0 || (await fallback.isVisible())).toBe(true);
-    await page.getByRole("tab", { name: "All time" }).click();
-    await expect(page.getByRole("tab", { name: "All time" })).toHaveAttribute("aria-selected", "true");
-    await page.keyboard.press("ArrowLeft");
-    await expect(page.getByRole("tab", { name: "This week" })).toHaveAttribute("aria-selected", "true");
+    const count = await rows.count();
+    expect(count > 0 || (await fallback.isVisible())).toBe(true);
+    expect(count).toBeLessThanOrEqual(5);
+    // No tabs and no Weekly Cup countdown.
+    await expect(page.getByRole("tab")).toHaveCount(0);
+    await expect(page.getByText("Weekly Cup resets in")).toHaveCount(0);
   });
 
   test("build tile shows the game's real upgrade cards", async ({ page }) => {

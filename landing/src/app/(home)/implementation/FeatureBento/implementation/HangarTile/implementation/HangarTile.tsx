@@ -10,8 +10,9 @@ export function HangarTile() {
   return (
     <TileShell tile={tile}>
       <TileText tile={tile} />
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-        <div aria-hidden="true" className="flex gap-2">
+      {/* Narrow (2 of 6 columns) tile: the swatches stack beside the ship. */}
+      <div className="mt-auto flex items-center justify-between gap-3">
+        <div aria-hidden="true" className="flex flex-col gap-2">
           {swatches.map((c) => (
             <span
               key={c}
@@ -23,8 +24,8 @@ export function HangarTile() {
         <ShipSprite
           ship={getShip("nightowl")}
           flames={false}
-          sizes="220px"
-          className="sps-f1 -mt-5 -mr-1.5 -mb-3.5 w-[min(46%,220px)]"
+          sizes="260px"
+          className="sps-f1 -mr-1.5 -mb-3.5 w-[min(78%,260px)]"
           shadow="drop-shadow(0 14px 24px rgba(0,0,0,.45))"
         />
       </div>

@@ -26,9 +26,9 @@ export function FeatureBento() {
         </Reveal>
         <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 min-[820px]:grid-cols-6">
           <BuildTile />
-          <MissionsTile />
-          <LeagueTile />
           <HangarTile />
+          <LeagueTile />
+          <MissionsTile />
           <RewardsTile />
           <DevicesTile />
         </ul>

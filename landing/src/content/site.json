@@ -124,7 +124,7 @@
   "items": [
    {
     "id": "starling",
-    "name": "Classic Starling",
+    "name": "Starling Ace",
     "color": "#FF5A63",
     "special": "Star Barrage",
     "description": "Pod hatches swing open and a swarm of homing missiles hunts every enemy, then twin lances land the finisher.",
@@ -486,15 +486,14 @@
     }
    },
    {
-    "id": "missions",
+    "id": "hangar",
     "span": 2,
-    "bg": "#FF7FB6",
-    "border": "#FFC3DD",
-    "title": "Missions on the Nova Map",
-    "titleColor": "#3A0A2A",
-    "body": "Six sectors, 3 stars to earn on each. Or fly Endless through meteor storms and black holes.",
-    "bodyColor": "#4A1238",
-    "visual": "huge white '48' and three gold stars"
+    "bg": "#0F6B5A",
+    "border": "#3FE0B8",
+    "title": "Make your ship yours",
+    "body": "Hundreds of 3D parts in the Hangar. Paint it, pick its flame and bolt style, save your builds.",
+    "bodyColor": "#D6FFF4",
+    "visual": "Night Owl image floating + 5 paint swatches #EE1F2D #2B5BEA #3FE0B8 #FFC23D #D07CFF"
    },
    {
     "id": "league",
@@ -536,14 +535,15 @@
     ]
    },
    {
-    "id": "hangar",
+    "id": "missions",
     "span": 3,
-    "bg": "#0F6B5A",
-    "border": "#3FE0B8",
-    "title": "Make your ship yours",
-    "body": "Hundreds of 3D parts in the Hangar. Paint it, pick its flame and bolt style, save your builds.",
-    "bodyColor": "#D6FFF4",
-    "visual": "Night Owl image floating + 5 paint swatches #EE1F2D #2B5BEA #3FE0B8 #FFC23D #D07CFF"
+    "bg": "#FF7FB6",
+    "border": "#FFC3DD",
+    "title": "Missions on the Nova Map",
+    "titleColor": "#3A0A2A",
+    "body": "Six sectors, 3 stars to earn on each. Or fly Endless through meteor storms and black holes.",
+    "bodyColor": "#4A1238",
+    "visual": "huge white '48' and three gold stars over the Nova Map: the six sector planets on the space lane (game: data/adventure/map_layout.json galaxy)"
    },
    {
     "id": "rewards",
@@ -578,14 +578,10 @@
   "eyebrow": "SURGE LEAGUE",
   "title": "Top pilots right now.",
   "body": "Every run counts toward the Weekly Cup. Finish in the top 100 to reach Zenith, and the top three win a crown.",
-  "tabs": {
-   "week": "This week",
-   "all": "All time"
-  },
-  "limit": 10,
-  "resetsLabel": "Weekly Cup resets in",
+  "boardTitle": "All time",
+  "limit": 5,
   "refreshNote": "Updated every few minutes.",
-  "empty": "No scores yet this week. Be the first on the board.",
+  "empty": "No scores yet. Be the first on the board.",
   "offline": "The league board is taking a break. Check back soon.",
   "cta": "Join the league"
  },
