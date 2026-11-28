@@ -21,13 +21,15 @@ export function isProductionDeploy(env: Env): boolean {
 
 /**
  * The game server the league board is read from.
- * - GAME_API_URL unset → the production server.
+ * - GAME_API_URL unset → the dev server under `next dev` (local work never reads
+ *   the real league), the production server for any build.
  * - Must be https://<deployment>.convex.site.
  * - A production deploy must use the production server; anything else throws,
  *   so a wrong URL fails the build instead of showing test data on the live site.
  */
 export function resolveGameApiUrl(env: Env): string {
-  const url = (env.GAME_API_URL?.trim() || GameApiEnum.prod).replace(/\/+$/, "");
+  const fallback = env.NODE_ENV === "development" ? GameApiEnum.dev : GameApiEnum.prod;
+  const url = (env.GAME_API_URL?.trim() || fallback).replace(/\/+$/, "");
   if (!/^https:\/\/[a-z0-9-]+\.convex\.site$/.test(url)) {
     throw new Error(`GAME_API_URL must look like https://<deployment>.convex.site (got "${url}").`);
   }

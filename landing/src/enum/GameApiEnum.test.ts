@@ -2,9 +2,15 @@ import { describe, it, expect } from "vitest";
 import { GameApiEnum, resolveGameApiUrl } from "./GameApiEnum";
 
 describe("resolveGameApiUrl", () => {
-  it("defaults to the production server", () => {
+  it("defaults to the production server for builds", () => {
     expect(resolveGameApiUrl({})).toBe(GameApiEnum.prod);
+    expect(resolveGameApiUrl({ NODE_ENV: "production" })).toBe(GameApiEnum.prod);
     expect(resolveGameApiUrl({ GAME_API_URL: "  " })).toBe(GameApiEnum.prod);
+  });
+
+  it("defaults to the dev server under next dev", () => {
+    expect(resolveGameApiUrl({ NODE_ENV: "development" })).toBe(GameApiEnum.dev);
+    expect(resolveGameApiUrl({ NODE_ENV: "development", GAME_API_URL: " " })).toBe(GameApiEnum.dev);
   });
 
   it("allows the dev server outside production and trims a trailing slash", () => {
