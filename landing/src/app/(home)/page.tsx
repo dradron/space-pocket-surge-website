@@ -15,7 +15,10 @@ const ogImage = {
   alt: "Space Pocket: Surge, a one-finger space shooter for Android: 9 ships, 6 bosses, endless action",
 };
 
-const title = `${AppConfigEnum.appName}: ${AppConfigEnum.appSlogan}`;
+// Search result title: the words people search for (space shooter, Android, game).
+// ~60 characters so Google shows it whole. Shares keep the slogan.
+const title = `${AppConfigEnum.appName} – Space Shooter Game for Android`;
+const shareTitle = `${AppConfigEnum.appName}: ${AppConfigEnum.appSlogan}`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: AppConfigEnum.appUrl },
   openGraph: {
     type: "website",
-    title,
+    title: shareTitle,
     description: site.app.description,
     url: AppConfigEnum.appUrl,
     siteName: AppConfigEnum.appName,
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: shareTitle,
     description: site.app.description,
     images: [{ url: ogImage.url, alt: ogImage.alt }],
   },

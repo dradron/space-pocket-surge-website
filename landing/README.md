@@ -34,7 +34,7 @@ See `.env.example`. Everything is public; there are no secrets.
 |---|---|
 | `NEXT_PUBLIC_APP_URL` | metadataBase, canonical URLs, sitemap, JSON-LD (**set the real domain before deploying**) |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Search Console meta tag (omitted when empty) |
-| `NEXT_PUBLIC_IS_FREE` | `true` adds `offers` price 0 to the MobileApplication JSON-LD |
+| `NEXT_PUBLIC_IS_FREE` | Default: free (adds `offers` price 0 to the game JSON-LD). `false` only if the game becomes paid |
 | `NEXT_PUBLIC_PLAY_BUTTON` | `badge` (official Google Play badge) or `gold` (the design's gold button) |
 | `GAME_API_URL` | Server-side only. The game's Convex server for the league board. Unset → dev (`https://energetic-ox-961.convex.site`) under `npm run dev`, production (`https://proper-wren-41.convex.site`) for builds |
 | `DEPLOY_ENV` | Set to `production` on the production host (Vercel's `VERCEL_ENV=production` counts too) |

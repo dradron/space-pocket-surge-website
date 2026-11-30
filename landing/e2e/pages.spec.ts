@@ -120,11 +120,25 @@ test.describe("SEO files", () => {
     expect(sitemap).toContain("/privacy</loc>");
   });
 
-  test("landing JSON-LD has Organization, WebSite and MobileApplication", async ({ page }) => {
+  test("landing JSON-LD: one studio, one site, the game as app + video game", async ({ page }) => {
     await page.goto("/");
     const raw = await page.locator("script[type='application/ld+json']").first().textContent();
-    const types = (JSON.parse(raw!) as { "@type": string }[]).map((x) => x["@type"]);
-    expect(types).toEqual(["Organization", "WebSite", "MobileApplication"]);
+    const graph = (JSON.parse(raw!) as { "@graph": Record<string, unknown>[] })["@graph"];
+    expect(graph.map((x) => x["@type"])).toEqual(["Organization", "WebSite", ["MobileApplication", "VideoGame"]]);
+    const game = graph[2];
+    expect(game.offers).toMatchObject({ price: "0", priceCurrency: "USD" });
+    expect((game.screenshot as unknown[]).length).toBe(7);
+    expect(game.publisher).toEqual({ "@id": graph[0]["@id"] });
+    // Every @id reference points at a node in the graph.
+    const ids = new Set(graph.map((x) => x["@id"]));
+    for (const ref of raw!.matchAll(/\{"@id":"([^"]+)"\}/g)) expect(ids.has(ref[1]), ref[1]).toBe(true);
+  });
+
+  test("sitemap lists the game's images", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("xmlns:image=");
+    expect(xml).toContain("/images/screens/shot_1.webp</image:loc>");
+    expect(xml).toContain("/images/bosses/");
   });
 });
 

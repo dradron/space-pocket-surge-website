@@ -89,44 +89,65 @@ const LANGUAGE_CODES: Record<string, string> = {
   "Português (Brasil)": "pt-BR",
 };
 
-const organization = {
-  "@type": "Organization",
-  name: AppConfigEnum.developerName,
-  url: AppConfigEnum.appUrl,
-  email: AppConfigEnum.contactEmail,
-  logo: {
-    "@type": "ImageObject",
-    url: `${AppConfigEnum.appUrl}/icons/icon-512.png`,
-  },
-};
+const appUrl = AppConfigEnum.appUrl;
+const abs = (path: string) => `${appUrl}${path}`;
+// One node per thing, linked by @id, so Google reads one studio, one site and one game.
+const ORG_ID = `${appUrl}/#organization`;
+const SITE_ID = `${appUrl}/#website`;
+const GAME_ID = `${appUrl}/#game`;
 
-const jsonLd = [
-  { "@context": "https://schema.org", ...organization },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: AppConfigEnum.appName,
-    url: AppConfigEnum.appUrl,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    name: AppConfigEnum.appName,
-    operatingSystem: "ANDROID",
-    applicationCategory: "GameApplication",
-    applicationSubCategory: "Arcade",
-    description: site.app.description,
-    image: `${AppConfigEnum.appUrl}/opengraph-image.png`,
-    url: AppConfigEnum.playStoreUrl,
-    installUrl: AppConfigEnum.playStoreUrl,
-    author: organization,
-    publisher: organization,
-    inLanguage: site.app.languages.map((l) => LANGUAGE_CODES[l] ?? l),
-    ...(AppConfigEnum.isFree
-      ? { offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }
-      : {}),
-  },
-];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: AppConfigEnum.developerName,
+      // The studio's own site; this website is one of its products.
+      url: AppConfigEnum.developerUrl,
+      email: AppConfigEnum.contactEmail,
+      logo: { "@type": "ImageObject", url: abs("/icons/icon-512.png"), width: 512, height: 512 },
+    },
+    {
+      "@type": "WebSite",
+      "@id": SITE_ID,
+      name: AppConfigEnum.appName,
+      alternateName: site.app.shortName,
+      url: appUrl,
+      inLanguage: "en",
+      publisher: { "@id": ORG_ID },
+      about: { "@id": GAME_ID },
+    },
+    {
+      // Both: MobileApplication for the Play listing (app rich results), VideoGame
+      // for what it is (genre, platform, single player).
+      "@type": ["MobileApplication", "VideoGame"],
+      "@id": GAME_ID,
+      name: AppConfigEnum.appName,
+      alternateName: site.app.shortName,
+      description: site.app.description,
+      url: appUrl,
+      sameAs: [AppConfigEnum.playStoreUrl],
+      installUrl: AppConfigEnum.playStoreUrl,
+      downloadUrl: AppConfigEnum.playStoreUrl,
+      operatingSystem: "ANDROID",
+      applicationCategory: "GameApplication",
+      applicationSubCategory: "Arcade",
+      gamePlatform: "Android",
+      genre: ["Shoot 'em up", "Arcade", "Action"],
+      playMode: "SinglePlayer",
+      keywords: site.app.keywords.join(", "),
+      image: abs("/opengraph-image.png"),
+      screenshot: site.screens.items.map((s) => ({ "@type": "ImageObject", url: abs(s.image), caption: s.alt })),
+      inLanguage: site.app.languages.map((l) => LANGUAGE_CODES[l] ?? l),
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      ...(AppConfigEnum.isFree
+        ? { offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url: AppConfigEnum.playStoreUrl } }
+        : {}),
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
