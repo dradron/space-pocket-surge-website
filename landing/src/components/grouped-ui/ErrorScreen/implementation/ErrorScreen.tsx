@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PagesEnum } from "@/enum";
 
 interface ErrorScreenProps {
@@ -26,12 +25,12 @@ export function ErrorScreen({ code, title, body, onRetry, digest }: ErrorScreenP
             Try again
           </button>
         )}
-        <Link
+        <a
           href={PagesEnum.landing}
           className="inline-flex min-h-12 items-center rounded-full bg-gold px-6 font-extrabold text-surface no-underline shadow-[0_6px_0_rgba(0,0,0,.35)] transition-transform hover:-translate-y-0.5"
         >
           Back to the hangar
-        </Link>
+        </a>
       </div>
       {digest && <p className="mt-10 text-xs text-text-subtle">Error ref · {digest}</p>}
     </main>

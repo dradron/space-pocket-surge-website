@@ -46,3 +46,6 @@ next-env.d.ts
 # Playwright
 playwright-report/
 test-results/
+
+# npm download cache used by the Amplify build (amplify.yml)
+/.npm

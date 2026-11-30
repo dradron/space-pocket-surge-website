@@ -1,6 +1,8 @@
-import Link from "next/link";
 import { site } from "@/content/site";
 
+// Plain <a>, not next/link: <Link> preloads its page in the background with a
+// no-store request that Amplify's CDN can't cache, so it would run the server on
+// every visit. A click on a plain link loads the page from the CDN instead.
 export function AppFooter() {
   const year = new Date().getFullYear();
   return (
@@ -11,9 +13,9 @@ export function AppFooter() {
           {site.footer.links.map((l) => (
             <li key={l.href}>
               {l.href.startsWith("/") ? (
-                <Link href={l.href} className="inline-flex min-h-11 items-center text-[#FFD45C] hover:text-gold-light">
+                <a href={l.href} className="inline-flex min-h-11 items-center text-[#FFD45C] hover:text-gold-light">
                   {l.label}
-                </Link>
+                </a>
               ) : (
                 <a href={l.href} className="inline-flex min-h-11 items-center text-[#FFD45C] hover:text-gold-light">
                   {l.label}

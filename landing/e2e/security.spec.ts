@@ -74,6 +74,26 @@ test("HTML is CDN-cacheable (no no-cache override)", async ({ request }) => {
   }
 });
 
+for (const path of ["/", "/privacy"]) {
+  test(`${path}: a visit sends no background page preloads (server cost)`, async ({ page }) => {
+    // next/link preloads linked pages with no-store RSC requests that the CDN
+    // can't cache: each one would run Amplify's server on every visit.
+    const preloads: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().includes("_rsc")) preloads.push(r.url());
+    });
+    await page.goto(path, { waitUntil: "networkidle" });
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 700) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((r) => setTimeout(r, 30));
+      }
+    });
+    await page.waitForLoadState("networkidle");
+    expect(preloads).toEqual([]);
+  });
+}
+
 test("/api/league no longer exists", async ({ request }) => {
   expect((await request.get("/api/league?scope=week")).status()).toBe(404);
 });

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { AppConfigEnum, PagesEnum } from "@/enum";
 import { cn } from "@/lib/utils";
 import { useLandingHeaderHandler } from "./useLandingHeaderHandler";
@@ -33,7 +32,7 @@ export function LandingHeader({ variant = "overlay" }: LandingHeaderProps) {
         aria-label="Main"
         className="relative mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-[clamp(16px,4vw,40px)] py-5"
       >
-        <Link
+        <a
           href={variant === "overlay" ? "#top" : PagesEnum.landing}
           aria-label={`${AppConfigEnum.appName}, home`}
           className="flex min-h-11 items-center gap-3 text-white no-underline"
@@ -49,7 +48,7 @@ export function LandingHeader({ variant = "overlay" }: LandingHeaderProps) {
           <span className="hidden font-display text-xl font-semibold tracking-[.01em] min-[480px]:inline">
             {AppConfigEnum.appName}
           </span>
-        </Link>
+        </a>
 
         <div className="flex items-center gap-[clamp(8px,2.4vw,28px)]">
           <ul className="m-0 hidden list-none items-center gap-[clamp(14px,2.4vw,28px)] p-0 md:flex">
