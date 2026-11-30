@@ -103,6 +103,8 @@ const jsonLd = {
       "@type": "Organization",
       "@id": ORG_ID,
       name: AppConfigEnum.developerName,
+      // The name dradron.com's own JSON-LD uses for the same studio.
+      alternateName: "Dradron",
       // The studio's own site; this website is one of its products.
       url: AppConfigEnum.developerUrl,
       email: AppConfigEnum.contactEmail,

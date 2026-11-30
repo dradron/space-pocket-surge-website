@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.dradronstudios.spacepocketsurge";
@@ -30,7 +31,7 @@ for (const path of ["/", "/privacy"]) {
 test.describe("Landing page", () => {
   test("ship picker changes the preview", async ({ page }) => {
     await page.goto("/");
-    const preview = page.locator("#ship-preview h3");
+    const preview = page.locator("#ship-preview h3:visible");
     await expect(preview).toHaveText("Starling Ace");
     await page.getByRole("button", { name: "Night Owl" }).click();
     await expect(preview).toHaveText("Night Owl");
@@ -41,7 +42,7 @@ test.describe("Landing page", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Starling Ace" }).focus();
     await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#ship-preview h3")).toHaveText("Comet Dart");
+    await expect(page.locator("#ship-preview h3:visible")).toHaveText("Comet Dart");
     await expect(page.getByRole("button", { name: "Comet Dart" })).toBeFocused();
   });
 
@@ -132,6 +133,17 @@ test.describe("SEO files", () => {
     // Every @id reference points at a node in the graph.
     const ids = new Set(graph.map((x) => x["@id"]));
     for (const ref of raw!.matchAll(/\{"@id":"([^"]+)"\}/g)) expect(ids.has(ref[1]), ref[1]).toBe(true);
+  });
+
+  test("all 9 ships are in the HTML search engines get (not only the picked one)", async ({ request }) => {
+    const html = (await (await request.get("/")).text()).replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+    const ships = JSON.parse(readFileSync("src/content/site.json", "utf8")).ships.items as { name: string; special: string; description: string }[];
+    expect(ships).toHaveLength(9);
+    for (const s of ships) {
+      expect(html, s.name).toContain(`>${s.name}</h3>`);
+      expect(html, s.special).toContain(s.special);
+      expect(html, `${s.name} description`).toContain(s.description);
+    }
   });
 
   test("sitemap lists the game's images", async ({ request }) => {

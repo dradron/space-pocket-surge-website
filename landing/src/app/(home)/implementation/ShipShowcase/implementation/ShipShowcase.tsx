@@ -62,7 +62,7 @@ export function ShipShowcase() {
               >
                 <Image
                   src={s.image}
-                  alt=""
+                  alt={`${s.name} ship`}
                   width={s.width}
                   height={s.height}
                   sizes="72px"
@@ -79,21 +79,25 @@ export function ShipShowcase() {
           aria-live="polite"
           className="relative flex flex-wrap-reverse items-center gap-x-8 gap-y-3"
         >
-          <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5">
-            <span className="font-display text-[13px] font-semibold tracking-[.22em]" style={{ color: sel.color }}>
-              SHIP {picked + 1} OF {ships.length}
-            </span>
-            <h3 className="m-0 font-display text-[clamp(32px,4vw,52px)] leading-none font-bold text-white">
-              {sel.name}
-            </h3>
-            <div className="flex flex-col gap-2 rounded-[20px] border border-white/10 bg-bg/60 px-5 py-[18px]">
-              <span className="text-xs font-extrabold tracking-[.18em] text-text-subtle">SPECIAL ATTACK</span>
-              <span className="font-display text-[clamp(24px,2.4vw,30px)] leading-tight font-bold" style={{ color: sel.color }}>
-                {sel.special}
+          {/* Every ship's text is in the page (search engines read all 9); only the
+              picked one shows, like tabs. */}
+          {ships.map((s, i) => (
+            <div key={s.id} className={i === picked ? "flex min-w-0 flex-[1_1_340px] flex-col gap-3.5" : "hidden"}>
+              <span className="font-display text-[13px] font-semibold tracking-[.22em]" style={{ color: s.color }}>
+                SHIP {i + 1} OF {ships.length}
               </span>
-              <span className="text-[17px] leading-[1.55] text-text">{sel.description}</span>
+              <h3 className="m-0 font-display text-[clamp(32px,4vw,52px)] leading-none font-bold text-white">
+                {s.name}
+              </h3>
+              <div className="flex flex-col gap-2 rounded-[20px] border border-white/10 bg-bg/60 px-5 py-[18px]">
+                <span className="text-xs font-extrabold tracking-[.18em] text-text-subtle">SPECIAL ATTACK</span>
+                <span className="font-display text-[clamp(24px,2.4vw,30px)] leading-tight font-bold" style={{ color: s.color }}>
+                  {s.special}
+                </span>
+                <span className="text-[17px] leading-[1.55] text-text">{s.description}</span>
+              </div>
             </div>
-          </div>
+          ))}
           <div className="flex min-h-[clamp(170px,26vw,340px)] min-w-0 flex-[1_1_300px] items-center justify-center">
             <Image
               key={sel.id}
